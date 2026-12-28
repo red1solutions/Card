@@ -6,19 +6,26 @@
 <title>RED1 Solutions | Redouane Jayed</title>
 <meta name="description" content="Automation, AI agents, websites and apps by Redouane Jayed.">
 <meta name="theme-color" content="#0a0f1a">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#0a0f1a;--panel:#121a2a;--line:#222d44;--fg:#eef2f8;--mute:#9aa7bd;--red:#e5383c;--hi:#ff5a5e;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
 .wrap{max-width:960px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3,.brand{font-family:"Space Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif}
 [lang=ar] body,[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 header{display:flex;justify-content:space-between;align-items:center;padding-block:12px}
-.brand{font-weight:700;font-size:24px}.brand b{color:var(--hi)}
+.logo{display:block;flex:none;height:auto;direction:ltr}
+.logo text{font-family:"EB Garamond",serif;fill:var(--fg);font-variant-numeric:lining-nums}
+.logo .one{fill:var(--hi)}
+.logo path{fill:none;stroke:var(--hi);stroke-width:2;stroke-dasharray:90;animation:run90 1.4s ease-out .3s both}
+.logo circle{fill:var(--hi)}
+.logo.top{width:124px}
+.logo.foot{width:200px;margin:0 auto 10px}
+@keyframes run90{from{stroke-dashoffset:90}}
 .langs{display:flex;gap:4px}
 .langs button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 .langs button[aria-pressed=true]{background:#1c2538;color:#fff}
@@ -65,13 +72,74 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:24px}
 @keyframes run{from{stroke-dashoffset:600}}
 @keyframes flow{0%{stroke-dashoffset:14;opacity:1}100%{stroke-dashoffset:-460;opacity:1}}
 @keyframes pulse{50%{opacity:.3}}
+
+/* motion */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:9}
+[dir=rtl] .progress{transform-origin:right}
+.glow{position:fixed;width:70vmax;height:70vmax;right:-30vmax;top:-30vmax;border-radius:50%;background:radial-gradient(circle,rgba(229,56,60,.16),transparent 65%);z-index:-1;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.btn{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn:active,.card:active{transform:scale(.97)}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none;animation:ripple .6s ease-out forwards}
+.cta>.btn.red{animation:ring 2.8s ease-out 1.5s infinite}
+.card{background-image:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),rgba(229,56,60,.18),transparent 70%)}
+.grid .card svg{animation:float 3.5s ease-in-out infinite}
+.grid .card:nth-child(2) svg{animation-delay:.4s}.grid .card:nth-child(3) svg{animation-delay:.8s}.grid .card:nth-child(4) svg{animation-delay:1.2s}
+.seen{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+.swap{animation:fade .45s ease-out}
+.topnav{display:none}
+section{scroll-margin-top:16px}
+@keyframes drift{to{transform:translate(-25vw,30vh) scale(1.2)}}
+@keyframes ripple{to{transform:scale(18);opacity:0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(229,56,60,.55)}70%,100%{box-shadow:0 0 0 14px rgba(229,56,60,0)}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes fade{from{opacity:.2;transform:translateY(8px)}}
+/* screens */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:339px){.grid,.three{grid-template-columns:minmax(0,1fr)}.langs button{min-width:40px}}
+@media (min-width:700px){
+ .topnav{display:flex;gap:22px;font-size:14px;color:var(--mute)}
+ .topnav a{padding:10px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+ .topnav a:hover,.topnav a[aria-current]{color:#fff;border-color:var(--red)}
+ body{padding-bottom:0}
+ .bar{inset:auto 20px calc(20px + env(safe-area-inset-bottom,0px)) auto;width:300px;border:1px solid var(--line);border-radius:20px;padding-block:10px}
+ .bar .wrap{padding-inline:10px}
+ [dir=rtl] .bar{inset:auto auto calc(20px + env(safe-area-inset-bottom,0px)) 20px}
+ footer{padding-bottom:120px}
+ section{padding-block:44px}
+}
+@media (min-width:900px){
+ .wrap{max-width:1120px}
+ .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:48px;align-content:center;max-width:none;min-height:min(78vh,720px)}
+ .hero>*{grid-column:1}
+ .hero>.circuit{grid-column:2;grid-row:1/span 3;align-self:center;max-width:100%;filter:drop-shadow(0 0 12px rgba(229,56,60,.45))}
+ h1{font-size:clamp(3rem,5.4vw,4.6rem)}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ ol{flex-direction:row;border:0;border-top:2px solid var(--red);margin:0;padding:26px 0 0}
+ ol li{flex:1}
+ ol li::before{inset-inline-start:0;top:-32px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ .hero{padding-block:8px 24px;min-height:0}
+ h1{font-size:2.4rem;margin-top:8px}
+ .circuit{max-width:260px}
+ body{padding-bottom:72px}
+ .bar{padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))}
+ .bar .btn{min-height:44px}
+ .cta{max-width:420px}
+ .bar{width:170px}
+ .bar .wrap{grid-template-columns:1fr}
+ .bar .btn+.btn{display:none}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
 <div class="wrap">
 <header>
-<div class="brand" dir="ltr">RED<b>1</b></div>
+<svg class="logo top" viewBox="74 56 233 86" role="img" aria-label="RED1 Solutions" direction="ltr"><text x="78" y="117" font-size="70" font-weight="600" textLength="177" lengthAdjust="spacingAndGlyphs">RED<tspan class="one">1</tspan></text><path d="M245.5 86.5L263.5 68.5H298"/><circle cx="300" cy="68.5" r="3.7"/><text x="78" y="138" font-size="15" font-weight="500" textLength="171" lengthAdjust="spacing">SOLUTIONS</text></svg>
+<nav class="topnav"><a href="#services" data-t="services"></a><a href="#how" data-t="how"></a><a href="#projects" data-t="projects"></a><a href="#contact" data-t="contact"></a></nav>
 <div class="langs" dir="ltr"><button type="button" data-l="en">EN</button><button type="button" data-l="ar">ع</button><button type="button" data-l="fr">FR</button></div>
 </header>
 <main>
@@ -88,7 +156,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:24px}
 </div>
 </div>
 </div>
-<section>
+<section id="services">
 <h2 data-t="services"></h2>
 <div class="grid">
 <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3 data-t="s1"></h3><p data-t="d1"></p></div>
@@ -97,7 +165,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:24px}
 <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3 data-t="s4"></h3><p data-t="d4"></p></div>
 </div>
 </section>
-<section>
+<section id="how">
 <h2 data-t="how"></h2>
 <ol>
 <li><strong data-t="w1"></strong><span data-t="x1"></span></li>
@@ -105,11 +173,11 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:24px}
 <li><strong data-t="w3"></strong><span data-t="x3"></span></li>
 </ol>
 </section>
-<section>
+<section id="projects">
 <h2 data-t="projects"></h2>
 <div class="card"><div class="tag" data-t="demo"></div><h3 data-t="p1"></h3><p data-t="p1d"></p></div>
 </section>
-<section>
+<section id="contact">
 <h2 data-t="contact"></h2>
 <div class="card">
 <div class="row"><div><small data-t="phone"></small><a id="p" dir="ltr" href="tel:+212772531481">+212 772 531 481</a></div><button type="button" data-c="p" data-t="copy"></button></div>
@@ -118,15 +186,15 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding-block:24px}
 </div>
 </section>
 </main>
-<footer>RED1 Solutions · Redouane Jayed</footer>
+<footer><svg class="logo foot" viewBox="74 56 233 86" role="img" aria-label="RED1 Solutions" direction="ltr"><text x="78" y="117" font-size="70" font-weight="600" textLength="177" lengthAdjust="spacingAndGlyphs">RED<tspan class="one">1</tspan></text><path d="M245.5 86.5L263.5 68.5H298"/><circle cx="300" cy="68.5" r="3.7"/><text x="78" y="138" font-size="15" font-weight="500" textLength="171" lengthAdjust="spacing">SOLUTIONS</text></svg><div><span data-t="by"></span> <bdi>Redouane Jayed</bdi></div></footer>
 </div>
 <nav class="bar"><div class="wrap"><a class="btn red wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://instagram.com/red1.solutions" target="_blank" rel="noopener">Instagram</a></div></nav>
 <script>
 (function(){
 var T={
-en:{h1a:"Your business on",h1b:"autopilot.",lead:"Redouane Jayed. Automation, AI agents, websites and apps.",start:"Start on WhatsApp",call:"Call",mail:"Email",save:"Save contact",services:"What I build",s1:"Automation",d1:"Orders, reports and follow-ups that run by themselves.",s2:"AI agents",d2:"Assistants that answer customers and handle requests.",s3:"Websites",d3:"Fast, multilingual sites that bring you clients.",s4:"Apps",d4:"Simple apps built around how you work.",how:"How I work",w1:"1. You describe the task",x1:"A short message on WhatsApp is enough.",w2:"2. I propose a plan",x2:"What gets built, how long and the price.",w3:"3. I build and hand over",x3:"Tested with you, then explained.",projects:"Projects",demo:"Demo",p1:"Print-order automation",p1d:"A form takes the order, prices it, logs it to a sheet and alerts the shop.",contact:"Contact",phone:"Phone",email:"Email",copy:"Copy",copied:"Copied",msg:"Hello, I visited your website and I'd like to ask about your services."},
-ar:{h1a:"أعمالك على",h1b:"الطيار الآلي.",lead:"Redouane Jayed. الأتمتة ووكلاء الذكاء الاصطناعي والمواقع والتطبيقات.",start:"ابدأ على واتساب",call:"اتصال",mail:"البريد",save:"حفظ جهة الاتصال",services:"ماذا أبني",s1:"الأتمتة",d1:"الطلبات والتقارير والمتابعة تعمل من تلقاء نفسها.",s2:"وكلاء الذكاء الاصطناعي",d2:"مساعدون يجيبون الزبائن ويعالجون الطلبات.",s3:"المواقع الإلكترونية",d3:"مواقع سريعة ومتعددة اللغات تجلب لك الزبائن.",s4:"التطبيقات",d4:"تطبيقات بسيطة مصممة حسب طريقة عملك.",how:"طريقة العمل",w1:"1. تصف المهمة",x1:"رسالة قصيرة على واتساب تكفي.",w2:"2. أقترح خطة",x2:"ما سيتم بناؤه والمدة والثمن.",w3:"3. أبني وأسلّم",x3:"نختبره معاً ثم أشرحه لك.",projects:"المشاريع",demo:"نموذج تجريبي",p1:"أتمتة طلبات الطباعة",p1d:"استمارة تستقبل الطلب وتحسب ثمنه وتسجله في جدول وتنبه المحل.",contact:"تواصل معي",phone:"الهاتف",email:"البريد الإلكتروني",copy:"نسخ",copied:"تم النسخ",msg:"مرحباً، زرت موقعكم وأود الاستفسار عن خدماتكم."},
-fr:{h1a:"Votre entreprise en",h1b:"pilote automatique.",lead:"Redouane Jayed. Automatisation, agents IA, sites web et applications.",start:"Démarrer sur WhatsApp",call:"Appeler",mail:"E-mail",save:"Enregistrer",services:"Ce que je crée",s1:"Automatisation",d1:"Commandes, rapports et relances qui tournent tout seuls.",s2:"Agents IA",d2:"Des assistants qui répondent aux clients et traitent les demandes.",s3:"Sites web",d3:"Des sites rapides et multilingues qui vous amènent des clients.",s4:"Applications",d4:"Des applications simples, adaptées à votre façon de travailler.",how:"Ma méthode",w1:"1. Vous décrivez la tâche",x1:"Un court message sur WhatsApp suffit.",w2:"2. Je propose un plan",x2:"Le contenu, le délai et le prix.",w3:"3. Je réalise et je livre",x3:"Testé avec vous, puis expliqué.",projects:"Projets",demo:"Démo",p1:"Automatisation des commandes d'impression",p1d:"Un formulaire prend la commande, calcule le prix, l'enregistre dans un tableau et prévient la boutique.",contact:"Contact",phone:"Téléphone",email:"E-mail",copy:"Copier",copied:"Copié",msg:"Bonjour, j'ai visité votre site et je voudrais en savoir plus sur vos services."}};
+en:{h1a:"Your business on",h1b:"autopilot.",lead:"Automation, AI agents, websites and apps.",by:"by",start:"Start on WhatsApp",call:"Call",mail:"Email",save:"Save contact",services:"What I build",s1:"Automation",d1:"Orders, reports and follow-ups that run by themselves.",s2:"AI agents",d2:"Assistants that answer customers and handle requests.",s3:"Websites",d3:"Fast, multilingual sites that bring you clients.",s4:"Apps",d4:"Simple apps built around how you work.",how:"How I work",w1:"1. You describe the task",x1:"A short message on WhatsApp is enough.",w2:"2. I propose a plan",x2:"What gets built, how long and the price.",w3:"3. I build and hand over",x3:"Tested with you, then explained.",projects:"Projects",demo:"Demo",p1:"Print-order automation",p1d:"A form takes the order, prices it, logs it to a sheet and alerts the shop.",contact:"Contact",phone:"Phone",email:"Email",copy:"Copy",copied:"Copied",msg:"Hello, I visited your website and I'd like to ask about your services."},
+ar:{h1a:"أعمالك على",h1b:"الطيار الآلي.",lead:"الأتمتة ووكلاء الذكاء الاصطناعي والمواقع والتطبيقات.",by:"بواسطة",start:"ابدأ على واتساب",call:"اتصال",mail:"البريد",save:"حفظ جهة الاتصال",services:"ماذا أبني",s1:"الأتمتة",d1:"الطلبات والتقارير والمتابعة تعمل من تلقاء نفسها.",s2:"وكلاء الذكاء الاصطناعي",d2:"مساعدون يجيبون الزبائن ويعالجون الطلبات.",s3:"المواقع الإلكترونية",d3:"مواقع سريعة ومتعددة اللغات تجلب لك الزبائن.",s4:"التطبيقات",d4:"تطبيقات بسيطة مصممة حسب طريقة عملك.",how:"طريقة العمل",w1:"1. تصف المهمة",x1:"رسالة قصيرة على واتساب تكفي.",w2:"2. أقترح خطة",x2:"ما سيتم بناؤه والمدة والثمن.",w3:"3. أبني وأسلّم",x3:"نختبره معاً ثم أشرحه لك.",projects:"المشاريع",demo:"نموذج تجريبي",p1:"أتمتة طلبات الطباعة",p1d:"استمارة تستقبل الطلب وتحسب ثمنه وتسجله في جدول وتنبه المحل.",contact:"تواصل معي",phone:"الهاتف",email:"البريد الإلكتروني",copy:"نسخ",copied:"تم النسخ",msg:"مرحباً، زرت موقعكم وأود الاستفسار عن خدماتكم."},
+fr:{h1a:"Votre entreprise en",h1b:"pilote automatique.",lead:"Automatisation, agents IA, sites web et applications.",by:"par",start:"Démarrer sur WhatsApp",call:"Appeler",mail:"E-mail",save:"Enregistrer",services:"Ce que je crée",s1:"Automatisation",d1:"Commandes, rapports et relances qui tournent tout seuls.",s2:"Agents IA",d2:"Des assistants qui répondent aux clients et traitent les demandes.",s3:"Sites web",d3:"Des sites rapides et multilingues qui vous amènent des clients.",s4:"Applications",d4:"Des applications simples, adaptées à votre façon de travailler.",how:"Ma méthode",w1:"1. Vous décrivez la tâche",x1:"Un court message sur WhatsApp suffit.",w2:"2. Je propose un plan",x2:"Le contenu, le délai et le prix.",w3:"3. Je réalise et je livre",x3:"Testé avec vous, puis expliqué.",projects:"Projets",demo:"Démo",p1:"Automatisation des commandes d'impression",p1d:"Un formulaire prend la commande, calcule le prix, l'enregistre dans un tableau et prévient la boutique.",contact:"Contact",phone:"Téléphone",email:"E-mail",copy:"Copier",copied:"Copié",msg:"Bonjour, j'ai visité votre site et je voudrais en savoir plus sur vos services."}};
 var lang,root=document.documentElement;
 function set(l){lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=T[l][el.dataset.t]});
@@ -135,13 +203,25 @@ document.querySelectorAll('.wa').forEach(function(a){a.href='https://wa.me/21277
 var s;try{s=localStorage.getItem('lang')}catch(x){}
 var n=(navigator.language||'').slice(0,2);
 set(T[s]?s:T[n]?n:'en');
-document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){set(b.dataset.l);try{localStorage.setItem('lang',lang)}catch(x){}}});
+document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){set(b.dataset.l);var m=document.querySelector('main');m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap');try{localStorage.setItem('lang',lang)}catch(x){}}});
 document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var el=document.getElementById(b.dataset.c);
 var sel=function(){getSelection().selectAllChildren(el)};
 try{navigator.clipboard.writeText(el.textContent).then(function(){b.textContent=T[lang].copied},sel)}catch(x){sel()}}});
 document.querySelector('.vcf').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','N:Jayed;Redouane;;;','FN:Redouane Jayed','ORG:RED1 Solutions','TITLE:Automation & AI Solutions','TEL;TYPE=CELL:+212772531481','EMAIL:redouanejayed3@gmail.com','URL:https://red1solutions.github.io/Card/','END:VCARD'].join('\r\n'));
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll('section').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)io.observe(el)})}
+var calm=matchMedia('(prefers-reduced-motion: reduce)');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--d',(i++*.1)+'s');e.target.classList.add('seen');io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll('section h2,section .card,ol li').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)io.observe(el)});
+var links=document.querySelectorAll('.topnav a');
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(function(el){spy.observe(el)})}
+var bar=document.querySelector('.progress');
+function prog(){var m=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+document.querySelectorAll('.card').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.style.removeProperty('--my')})});
+document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointerdown',function(e){if(calm.matches)return;var r=b.getBoundingClientRect(),d=document.createElement('span');d.className='ripple';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(function(){d.remove()},650)})});
 })();
 </script>
 </body>
